@@ -142,7 +142,8 @@ a { color: inherit; }
 }
 .hero-inner { position: relative; }
 
-.hero-content { padding-block: var(--s-32) calc(var(--s-48) + 10svh); }
+.hero-content { padding-block: calc(var(--header-h) + 8svh) var(--s-32); }
+@media (max-width: 1023px) { .hero { justify-content: flex-start; } } /* phones: text starts just under the header */
 
 /* phones: two actions under the text (desktop uses the CTA panel instead) */
 .hero-actions { display: flex; align-items: center; gap: var(--s-32); margin-top: var(--s-24); }
