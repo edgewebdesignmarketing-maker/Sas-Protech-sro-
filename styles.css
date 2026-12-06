@@ -123,7 +123,7 @@ a { color: inherit; }
 .hero {
   position: relative; isolation: isolate;
   min-height: calc(100svh - var(--header-h));
-  display: flex; align-items: flex-end;
+  display: flex; align-items: flex-start; /* phones: content starts high, clear of the browser toolbar */
   color: var(--paper);
   overflow: hidden;
 }
@@ -135,16 +135,19 @@ a { color: inherit; }
    under text + CALL button, plus a softer floor for the H1 */
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
+  /* phones: content sits high, so the shadow starts high too */
+  background: linear-gradient(to bottom, rgba(var(--scrim), .1) 0%, rgba(var(--scrim), .6) 26%, rgba(var(--scrim), .8) 60%, rgba(var(--scrim), .92) 100%);
+}
+@media (min-width: 768px) { .hero::before {
   background:
     radial-gradient(120% 90% at 100% 100%, rgba(var(--scrim), .92) 0%, rgba(var(--scrim), .75) 35%, rgba(var(--scrim), 0) 70%),
     linear-gradient(to top, rgba(var(--scrim), .9) 0%, rgba(var(--scrim), .55) 30%, rgba(var(--scrim), 0) 60%);
-}
+} }
 
 .hero__grid {
   display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gutter);
   row-gap: var(--s-4);
-  padding-top: var(--s-8);
-  /* phones: lift content clear of Safari's floating bottom toolbar */
+  padding-top: clamp(var(--s-6), 22svh, 184px);
   padding-bottom: calc(var(--s-8) + env(safe-area-inset-bottom));
 }
 .hero__title, .hero__side { grid-column: 1 / -1; }
@@ -191,7 +194,9 @@ a { color: inherit; }
   .header__actions .btn { display: inline-flex; }
   .header__tel { display: none; }
   :root { --t-h1: min(9rem, calc((100vw - 64px) / 5.2)); }
+  .hero { align-items: flex-end; }
   .hero__grid {
+    padding-top: var(--s-8);
     grid-template-columns: repeat(12, 1fr);
     align-items: end;
     padding-bottom: var(--s-7);
