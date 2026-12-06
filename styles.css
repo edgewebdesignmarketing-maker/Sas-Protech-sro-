@@ -12,7 +12,7 @@
   --scrim:          20, 22, 26; /* rgb of the photo shadow */
   --font-display:   "Chonburi", Georgia, serif;
   --font-text:      "Domine", Georgia, serif;
-  --radius:         0px;
+  --radius:         999px; /* pill buttons */
 
   /* 8pt spacing */
   --s-1: 4px;  --s-2: 8px;  --s-3: 16px; --s-4: 24px; --s-5: 32px;
@@ -23,10 +23,9 @@
   --t-sm: 0.9375rem; /* 15 */
   --t-md: 1rem;      /* 16 */
   --t-lg: 1.125rem;  /* 18 */
-  --t-h1: clamp(2.5rem, 1.6rem + 4.2vw, 4.5rem); /* 40 → 72 */
+  --t-h1: min(9rem, calc((100vw - 40px) / 5.2)); /* fills the width on phones → 144px max */
 
   --header-h: 64px;
-  --bar-h: 80px;     /* mobile sticky call bar incl. padding */
   --container: 1280px;
   --gutter: 24px;
   --margin: 20px;
@@ -102,7 +101,7 @@ a { color: inherit; }
 .wordmark span { color: var(--brand); }
 
 .nav { display: none; }
-.nav ul { display: flex; gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
+.nav ul { display: flex; gap: var(--s-6); margin: 0; padding: 0; list-style: none; }
 .nav a {
   display: inline-flex; align-items: center; min-height: 48px;
   font-size: var(--t-xs); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
@@ -145,7 +144,7 @@ a { color: inherit; }
   display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gutter);
   row-gap: var(--s-4);
   padding-top: var(--s-8);
-  padding-bottom: calc(var(--bar-h) + var(--s-4));
+  padding-bottom: var(--s-5);
 }
 .hero__title, .hero__side { grid-column: 1 / -1; }
 
@@ -153,12 +152,17 @@ a { color: inherit; }
 .hero__title {
   margin: 0;
   font-family: var(--font-display); font-weight: 400;
-  font-size: var(--t-h1); line-height: 1.08; letter-spacing: -0.02em;
+  font-size: var(--t-h1); line-height: 1.05; letter-spacing: -0.02em;
   text-shadow: 0 2px 16px rgba(var(--scrim), .35);
 }
 .hero__title span { display: block; color: var(--brand-on-dark); }
 
-/* 3 · description */
+/* 3 · description, with a clean line above it */
+.hero__side {
+  border-top: 2px solid rgba(250, 250, 247, .75);
+  padding-top: var(--s-4);
+}
+.lead-full { display: none; }
 .hero__lead {
   margin: 0; max-width: 34em;
   font-size: var(--t-md); line-height: 1.6;
@@ -166,16 +170,12 @@ a { color: inherit; }
 }
 .hero__lead strong { font-weight: 700; }
 
-/* 2 · CALL */
-.hero__cta { display: none; margin-top: var(--s-4); }
-
-/* ---------- mobile sticky call bar ---------- */
-.callbar {
-  position: fixed; inset: auto 0 0 0; z-index: 10;
-  padding: var(--s-3) var(--margin) calc(var(--s-3) + env(safe-area-inset-bottom));
-  background: var(--paper); border-top: 1px solid var(--line);
-}
-.callbar .btn { width: 100%; }
+/* 2 · CALL (+ gallery button on phones) */
+.hero__ctas { display: flex; gap: var(--s-3); margin-top: var(--s-4); }
+.hero__ctas .btn { flex: 1 1 0; padding-inline: var(--s-3); }
+/* secondary button on the dark photo: same style, inverted */
+.btn--secondary.on-dark { color: var(--paper); border-color: var(--paper); }
+.btn--secondary.on-dark:hover { background: var(--paper); color: var(--ink); }
 
 /* ---------- motion: one fade-up, opt-out respected ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -189,22 +189,29 @@ a { color: inherit; }
   :root { --margin: 32px; }
   .header__actions .btn { display: inline-flex; }
   .header__tel { display: none; }
-  .callbar { display: none; }
+  :root { --t-h1: min(9rem, calc((100vw - 64px) / 5.2)); }
   .hero__grid {
     grid-template-columns: repeat(12, 1fr);
     align-items: end;
     padding-bottom: var(--s-7);
   }
-  .hero__title { grid-column: 1 / 8; }
-  .hero__side  { grid-column: 8 / 13; }
+  /* tablet: H1 on its own row, text + CTA below */
+  .hero__title { grid-column: 1 / -1; }
+  .hero__side  { grid-column: 1 / 10; }
   .hero__lead  { font-size: var(--t-lg); }
-  .hero__cta   { display: inline-flex; }
+  .lead-full   { display: inline; }
+  .lead-short  { display: none; }
+  .hero__ctas .btn { flex: 0 0 auto; padding-inline: var(--s-5); }
+  .hero__ctas .on-dark { display: none; } /* gallery lives in the header */
 }
 
 /* ---------- ≥1024 ---------- */
 @media (min-width: 1024px) {
   .nav { display: block; margin-inline: auto; }
   .header__actions { margin-left: 0; }
+  :root { --t-h1: min(9rem, 12vw); }
+  .hero__title { grid-column: 1 / 9; }
+  .hero__side  { grid-column: 9 / 13; }
   .wordmark { font-size: 2rem; }
   .hero { min-height: calc(100svh - var(--header-h)); }
   .hero__grid { padding-bottom: var(--s-8); }
