@@ -118,8 +118,8 @@ a { color: inherit; }
 .header-phone:hover { background: rgba(250, 250, 248, .12); border-color: var(--on-photo); }
 /* phones/tablets: solid white call button, the only CTA there */
 @media (max-width: 1023px) {
-  .header-phone { background: var(--on-photo); color: var(--ink); border-color: var(--on-photo); font-weight: 600; }
-  .header-phone:hover { background: #FFFFFF; }
+  .header-phone { background: var(--brand-secondary); color: var(--on-secondary); border-color: var(--brand-secondary); font-weight: 600; }
+  .header-phone:hover { background: #9A9A9A; border-color: #9A9A9A; }
 }
 
 /* ---------- Hero (mobile-first): the photo IS the design, no overlays ---------- */
@@ -142,7 +142,18 @@ a { color: inherit; }
 }
 .hero-inner { position: relative; }
 
-.hero-content { padding-block: var(--s-32) calc(var(--s-64) + 8svh); }
+.hero-content { padding-block: var(--s-32) calc(var(--s-48) + 10svh); }
+
+/* phones: two actions under the text (desktop uses the CTA panel instead) */
+.hero-actions { display: flex; align-items: center; gap: var(--s-32); margin-top: var(--s-24); }
+.btn.btn-light { background: var(--on-photo); color: var(--ink); }
+.btn.btn-light:hover { background: #FFFFFF; }
+.link-cta {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--on-photo); font-size: var(--fs-18); font-weight: 500;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px;
+}
+.link-cta:hover { text-decoration-thickness: 2px; }
 
 .eyebrow {
   margin: 0 0 var(--s-8);
@@ -237,6 +248,7 @@ a { color: inherit; }
     padding-bottom: var(--s-48);
   }
   .hero-content { grid-column: 1 / span 8; padding: 0; }
+  .hero-actions { display: none; }
   .lead { margin-top: var(--s-24); }
 
   .cta-panel {
