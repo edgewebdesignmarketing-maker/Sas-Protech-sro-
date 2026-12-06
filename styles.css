@@ -123,7 +123,7 @@ a { color: inherit; }
 .hero {
   position: relative; isolation: isolate;
   min-height: calc(100svh - var(--header-h));
-  display: flex; align-items: flex-start; /* phones: content starts high, clear of the browser toolbar */
+  display: flex; align-items: stretch; /* phones: H1 hangs from the top, text + buttons sit low */
   color: var(--paper);
   overflow: hidden;
 }
@@ -147,8 +147,9 @@ a { color: inherit; }
 .hero__grid {
   display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gutter);
   row-gap: var(--s-4);
-  padding-top: clamp(var(--s-6), 22svh, 184px);
-  padding-bottom: calc(var(--s-8) + env(safe-area-inset-bottom));
+  align-content: space-between;
+  padding-top: clamp(var(--s-5), 35svh - 114px, 184px);
+  padding-bottom: clamp(var(--s-8), 20svh, 176px); /* buttons end above Safari's toolbar */
 }
 .hero__title, .hero__side { grid-column: 1 / -1; }
 
@@ -197,6 +198,7 @@ a { color: inherit; }
   .hero { align-items: flex-end; }
   .hero__grid {
     padding-top: var(--s-8);
+    align-content: end;
     grid-template-columns: repeat(12, 1fr);
     align-items: end;
     padding-bottom: var(--s-7);
