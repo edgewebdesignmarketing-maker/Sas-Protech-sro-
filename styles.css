@@ -147,9 +147,9 @@ a { color: inherit; }
 .hero__grid {
   display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gutter);
   row-gap: var(--s-4);
-  align-content: space-between;
+  align-content: start;
   padding-top: clamp(var(--s-5), 35svh - 114px, 184px);
-  padding-bottom: clamp(var(--s-8), 20svh, 176px); /* buttons end above Safari's toolbar */
+  padding-bottom: var(--s-6);
 }
 .hero__title, .hero__side { grid-column: 1 / -1; }
 
@@ -164,6 +164,7 @@ a { color: inherit; }
 
 /* 3 · description, with a clean line above it */
 .hero__side {
+  margin-top: var(--s-4); /* phones: 48px under the H1 in total */
   border-top: 2px solid rgba(250, 250, 247, .75);
   padding-top: var(--s-4);
 }
@@ -205,7 +206,7 @@ a { color: inherit; }
   }
   /* tablet: H1 on its own row, text + CTA below */
   .hero__title { grid-column: 1 / -1; }
-  .hero__side  { grid-column: 1 / 10; }
+  .hero__side  { grid-column: 1 / 10; margin-top: 0; }
   .hero__lead  { font-size: var(--t-lg); }
   .lead-full   { display: inline; }
   .lead-short  { display: none; }
