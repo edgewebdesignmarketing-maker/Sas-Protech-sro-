@@ -144,7 +144,8 @@ a { color: inherit; }
   display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gutter);
   row-gap: var(--s-4);
   padding-top: var(--s-8);
-  padding-bottom: var(--s-5);
+  /* phones: lift content clear of Safari's floating bottom toolbar */
+  padding-bottom: calc(var(--s-8) + env(safe-area-inset-bottom));
 }
 .hero__title, .hero__side { grid-column: 1 / -1; }
 
