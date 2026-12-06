@@ -16,7 +16,7 @@
   --on-photo: #FAFAF8;          /* nav + hero text over the photo */
   --photo-grade: brightness(.62) contrast(1.05); /* even darkening of the whole hero photo, like the reference */
   --h1-word-1: #F2F2F2;         /* light tint of --brand-primary, readable on the photo */
-  --h1-word-2: #C4C4C4;         /* light tint of --brand-secondary */
+  --h1-word-2: #E7B63E;         /* H1 line 2 accent (warm yellow) */
 
   /* Type */
   --font: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
@@ -26,7 +26,7 @@
   --fs-20: 1.25rem;
   --fs-25: 1.5625rem;
   --fs-31: 1.953rem;
-  --fs-display: clamp(2.75rem, 8vw, 8rem); /* 44px → 128px, reference-scale H1 */
+  --fs-display: clamp(3.25rem, 8.6vw, 8.5rem); /* 52px → 136px, reference-scale H1 */
 
   /* Spacing (8pt) */
   --s-4: 4px;  --s-8: 8px;  --s-16: 16px; --s-24: 24px; --s-32: 32px;
@@ -38,7 +38,6 @@
   --margin: 20px;
   --radius: 4px;
   --header-h: 96px;
-  --bar-h: 72px;
 }
 
 /* ---------- Base ---------- */
@@ -52,7 +51,6 @@ body {
   color: var(--ink);
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
-  padding-bottom: var(--bar-h); /* room for sticky mobile bar */
 }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
@@ -121,8 +119,8 @@ a { color: inherit; }
 /* ---------- Hero (mobile-first): the photo IS the design, no overlays ---------- */
 .hero {
   position: relative;
-  min-height: calc(100vh - var(--bar-h));
-  min-height: calc(100svh - var(--bar-h));
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -150,16 +148,16 @@ a { color: inherit; }
 
 .h1 {
   margin: 0;
-  font-weight: 400;
+  font-weight: 500;
   font-size: var(--fs-display);
   line-height: 1.02;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
 }
 .h1 .w1, .h1 .w2 { display: block; }
 .h1 .w1 { color: var(--h1-word-1); padding-bottom: 0.06em; }
 .h1 .w2 {
-  color: var(--brand-secondary);
-  border-top: 1px solid var(--line);
+  color: var(--h1-word-2);
+  border-top: 1px solid rgba(250, 250, 248, .6);
   padding-top: 0.04em;
 }
 
@@ -192,14 +190,9 @@ a { color: inherit; }
 .btn:hover { background: #7D7D7D; }
 .btn svg { width: 20px; height: 20px; flex: none; }
 
-/* ---------- Sticky mobile call bar ---------- */
-.call-bar {
-  position: fixed; inset: auto 0 0 0; z-index: 20;
-  padding: var(--s-8) var(--margin) calc(var(--s-8) + env(safe-area-inset-bottom));
-  background: var(--paper);
-  border-top: 1px solid var(--line);
-}
-.call-bar .btn { width: 100%; }
+.btn-hero { margin-top: var(--s-24); }
+.br-m { display: inline; }
+.lead-extra { display: none; }
 
 /* ---------- Below the fold ---------- */
 .section { padding-block: var(--s-64); border-top: 1px solid var(--line); }
@@ -244,8 +237,9 @@ a { color: inherit; }
 
 /* ---------- Desktop: full-bleed 100svh hero ---------- */
 @media (min-width: 1024px) {
-  body { padding-bottom: 0; }
-  .call-bar { display: none; }
+  .btn-hero { display: none; }
+  .br-m { display: none; }
+  .lead-extra { display: inline; }
   .nav { display: block; margin-left: var(--s-32); }
   .logo img { width: 280px; }
 
