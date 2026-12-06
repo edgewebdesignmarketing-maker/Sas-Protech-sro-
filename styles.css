@@ -1,0 +1,211 @@
+/* ==========================================================
+   RE-SKIN TOKENS — change these ~10 lines for the next lead
+   ========================================================== */
+:root {
+  --brand:          #1871C2;  /* CTA fill, wordmark accent */
+  --brand-hover:    #135C9E;
+  --brand-on-dark:  #7DB8EE;  /* brand tint for text on the dark photo scrim */
+  --ink:            #16181B;  /* near-black text */
+  --ink-muted:      #4A4F56;
+  --paper:          #FAFAF7;  /* off-white */
+  --line:           #E2E2DC;  /* hairline borders */
+  --scrim:          20, 22, 26; /* rgb of the photo shadow */
+  --font-display:   "Chonburi", Georgia, serif;
+  --font-text:      "Domine", Georgia, serif;
+  --radius:         0px;
+
+  /* 8pt spacing */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 16px; --s-4: 24px; --s-5: 32px;
+  --s-6: 48px; --s-7: 64px; --s-8: 96px; --s-9: 128px;
+
+  /* type scale ~1.25, base 16 */
+  --t-xs: 0.8125rem; /* 13 */
+  --t-sm: 0.9375rem; /* 15 */
+  --t-md: 1rem;      /* 16 */
+  --t-lg: 1.125rem;  /* 18 */
+  --t-h1: clamp(2.5rem, 1.6rem + 4.2vw, 4.5rem); /* 40 → 72 */
+
+  --header-h: 64px;
+  --bar-h: 80px;     /* mobile sticky call bar incl. padding */
+  --container: 1280px;
+  --gutter: 24px;
+  --margin: 20px;
+}
+
+/* ---------- fonts (self-hosted, Google Fonts originals) ---------- */
+@font-face { font-family: "Chonburi"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(fonts/chonburi-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Chonburi"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(fonts/chonburi-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Domine"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url(fonts/domine-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Domine"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url(fonts/domine-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--t-md);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+
+/* ---------- buttons: exactly two styles ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: 48px; padding: 0 var(--s-4);
+  border: 2px solid transparent; border-radius: var(--radius);
+  font-family: var(--font-text); font-weight: 700; font-size: var(--t-sm);
+  letter-spacing: 0.02em; text-decoration: none; white-space: nowrap;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.btn--primary { background: var(--brand); color: #fff; }
+.btn--primary:hover { background: var(--brand-hover); }
+.btn--secondary { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn--secondary:hover { background: var(--ink); color: var(--paper); }
+.btn--lg { min-height: 64px; padding: 0 var(--s-5); font-size: var(--t-lg); }
+.btn__num { font-weight: 400; font-variant-numeric: tabular-nums; }
+
+/* ---------- 4/5/6 · header ---------- */
+.header {
+  position: relative; z-index: 2;
+  height: var(--header-h);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.header__inner { height: 100%; display: flex; align-items: center; gap: var(--s-5); }
+
+.wordmark {
+  font-family: var(--font-display); font-size: 1.75rem; line-height: 1;
+  letter-spacing: -0.02em; color: var(--ink); text-decoration: none;
+  padding-block: var(--s-2);
+}
+.wordmark span { color: var(--brand); }
+
+.nav { display: none; }
+.nav ul { display: flex; gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
+.nav a {
+  display: inline-flex; align-items: center; min-height: 48px;
+  font-size: var(--t-xs); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink); text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.nav a:hover { border-bottom-color: var(--brand); }
+
+.header__actions { margin-left: auto; display: flex; gap: var(--s-3); align-items: center; }
+.header__actions .btn { display: none; }
+.header__tel {
+  display: inline-flex; align-items: center; min-height: 48px;
+  font-weight: 700; font-size: var(--t-md); font-variant-numeric: tabular-nums;
+  color: var(--ink); text-decoration: none;
+}
+.header__tel:hover { color: var(--brand); }
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative; isolation: isolate;
+  min-height: calc(100svh - var(--header-h));
+  display: flex; align-items: flex-end;
+  color: var(--paper);
+  overflow: hidden;
+}
+.hero__img {
+  position: absolute; inset: 0; z-index: -2;
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
+}
+/* the drawn "black line": a dark shadow rising from the bottom-right
+   under text + CALL button, plus a softer floor for the H1 */
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(120% 90% at 100% 100%, rgba(var(--scrim), .92) 0%, rgba(var(--scrim), .75) 35%, rgba(var(--scrim), 0) 70%),
+    linear-gradient(to top, rgba(var(--scrim), .9) 0%, rgba(var(--scrim), .55) 30%, rgba(var(--scrim), 0) 60%);
+}
+
+.hero__grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gutter);
+  row-gap: var(--s-4);
+  padding-top: var(--s-8);
+  padding-bottom: calc(var(--bar-h) + var(--s-4));
+}
+.hero__title, .hero__side { grid-column: 1 / -1; }
+
+/* 1 · H1 */
+.hero__title {
+  margin: 0;
+  font-family: var(--font-display); font-weight: 400;
+  font-size: var(--t-h1); line-height: 1.08; letter-spacing: -0.02em;
+  text-shadow: 0 2px 16px rgba(var(--scrim), .35);
+}
+.hero__title span { display: block; color: var(--brand-on-dark); }
+
+/* 3 · description */
+.hero__lead {
+  margin: 0; max-width: 34em;
+  font-size: var(--t-md); line-height: 1.6;
+  color: var(--paper);
+}
+.hero__lead strong { font-weight: 700; }
+
+/* 2 · CALL */
+.hero__cta { display: none; margin-top: var(--s-4); }
+
+/* ---------- mobile sticky call bar ---------- */
+.callbar {
+  position: fixed; inset: auto 0 0 0; z-index: 10;
+  padding: var(--s-3) var(--margin) calc(var(--s-3) + env(safe-area-inset-bottom));
+  background: var(--paper); border-top: 1px solid var(--line);
+}
+.callbar .btn { width: 100%; }
+
+/* ---------- motion: one fade-up, opt-out respected ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__grid > * { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
+  .hero__side { animation-delay: .12s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+}
+
+/* ---------- ≥768 ---------- */
+@media (min-width: 768px) {
+  :root { --margin: 32px; }
+  .header__actions .btn { display: inline-flex; }
+  .header__tel { display: none; }
+  .callbar { display: none; }
+  .hero__grid {
+    grid-template-columns: repeat(12, 1fr);
+    align-items: end;
+    padding-bottom: var(--s-7);
+  }
+  .hero__title { grid-column: 1 / 8; }
+  .hero__side  { grid-column: 8 / 13; }
+  .hero__lead  { font-size: var(--t-lg); }
+  .hero__cta   { display: inline-flex; }
+}
+
+/* ---------- ≥1024 ---------- */
+@media (min-width: 1024px) {
+  .nav { display: block; margin-inline: auto; }
+  .header__actions { margin-left: 0; }
+  .wordmark { font-size: 2rem; }
+  .hero { min-height: calc(100svh - var(--header-h)); }
+  .hero__grid { padding-bottom: var(--s-8); }
+}
